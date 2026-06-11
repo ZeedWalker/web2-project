@@ -29,6 +29,16 @@ Route::middleware('auth')->group(function () {
         return view('dashboard', compact('totalJurusan', 'totalMahasiswa', 'totalMatakuliah'));
     })->name('dashboard');
     
+    // Export & Print Routes
+    Route::get('/mahasiswa/export-csv', [MahasiswaController::class, 'exportCsv'])->name('mahasiswa.export-csv');
+    Route::get('/mahasiswa/export-excel', [MahasiswaController::class, 'exportExcel'])->name('mahasiswa.export-excel');
+    Route::get('/mahasiswa/print', [MahasiswaController::class, 'print'])->name('mahasiswa.print');
+
+    // Export & Print Jurusan Routes
+    Route::get('/jurusan/export-csv', [JurusanController::class, 'exportCsv'])->name('jurusan.export-csv');
+    Route::get('/jurusan/export-excel', [JurusanController::class, 'exportExcel'])->name('jurusan.export-excel');
+    Route::get('/jurusan/print', [JurusanController::class, 'print'])->name('jurusan.print');
+
     // CRUD Routes
     Route::resource('jurusans', JurusanController::class);
     Route::resource('mahasiswas', MahasiswaController::class);

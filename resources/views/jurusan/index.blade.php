@@ -6,9 +6,20 @@
         <h3 class="fw-bold text-dark mb-1">Data Jurusan</h3>
         <p class="text-muted mb-0">Manajemen program studi dan akreditasi</p>
     </div>
-    <a href="{{ route('jurusans.create') }}" class="btn btn-primary shadow-sm rounded-pill px-3">
-        <i class="bi bi-plus-lg me-1"></i> Tambah Jurusan
-    </a>
+    <div class="d-flex gap-2">
+        <a href="{{ route('jurusan.export-csv') }}" class="btn btn-outline-secondary shadow-sm rounded-pill px-3">
+            <i class="bi bi-file-earmark-spreadsheet me-1"></i> Export CSV
+        </a>
+        <a href="{{ route('jurusan.export-excel') }}" class="btn btn-outline-success shadow-sm rounded-pill px-3">
+            <i class="bi bi-file-earmark-excel me-1"></i> Export Excel
+        </a>
+        <a href="{{ route('jurusan.print') }}" target="_blank" class="btn btn-outline-danger shadow-sm rounded-pill px-3">
+            <i class="bi bi-file-earmark-pdf me-1"></i> Print PDF
+        </a>
+        <a href="{{ route('jurusans.create') }}" class="btn btn-primary shadow-sm rounded-pill px-3">
+            <i class="bi bi-plus-lg me-1"></i> Tambah Jurusan
+        </a>
+    </div>
 </div>
 
 @if(session('success'))
